@@ -10,7 +10,7 @@ Awards announced at conference in June.
 
 https://nebulas.sfwa.org/
 
-Count: 46
+Count: 47
 
 ## Novel (20)
 
@@ -299,6 +299,6 @@ Count: 46
 - [ ] 2025: Michelle Knudsen _Into the Wild Magic_
 <!-- Andre Norton Award -->
 
-## Comic (0)
+## Comic (1)
 
-- [ ] 2025: Jessica Maison _Mary Shelley’s School for Monsters: The Killing Stone_
+- [x] 2025: Jessica Maison _Mary Shelley’s School for Monsters: The Killing Stone_
