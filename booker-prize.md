@@ -9,9 +9,9 @@ five-person panel consisting of authors, publishers and journalists, as well
 as politicians, actors, artists and musicians, is appointed by the Booker
 Prize Foundation each year to choose the winning book.
 
-Count: 14
+Count: 15
 
-## Booker Prize (9)
+## Booker Prize (10)
 
 - [ ] 1969: P. H. Newby _Something to Answer For_
 - [ ] 1970: Bernice Rubens _The Elected Member_
@@ -74,7 +74,7 @@ Count: 14
 - [x] 2023: Paul Lynch _Prophet Song_
 - [x] 2024: Samantha Harvey _Orbital_
 - [x] 2025: David Szalay _Flesh_
-- [ ] 2026: M. John Harrison _The End of Everything_
+- [x] 2026: M. John Harrison _The End of Everything_
 
 ## International Booker Prize (5)
 

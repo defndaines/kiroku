@@ -5,6 +5,7 @@ fiction otherwise). The most recently finished book is on top.
 
 | Title | Author | Year | Country | Rating | Format | Pages | Tags |
 | --- | --- | :---: | --- | :---: | --- | ---: | --- |
+| The End of Everything | M. John Harrison | 2026 | U.K. | 4.0 | audio | 208 | literary, sci-fi, dystopian, speculative, post-apocalyptic, Booker Prize |
 | The Meat Market | Isabel J. Kim | 2026 | U.S. | 3.5 | audio | 16 | short story, sci-fi |
 | The Obelisk Gate | N.K. Jemisin | 2016 | U.S. | 5.0 | print | 391 | fantasy, sci-fi, dystopian, speculative, post-apocalyptic, Hugo Award, reread |
 | The Rice Paper Bleed | Tia Tashiro | 2026 | U.S. | 4.0 | audio | 10 | short story, horror |

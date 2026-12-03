@@ -24,11 +24,46 @@ tail -n +8 2026-reading.md| cut -d \| -f 3| sed 's/, /\n/g'| sed 's/^ *//; s/ *$
 { tail -n +8 2026-reading.md; tail -n +8 2026-graphic-novels.md; }| cut -d \| -f 3|
   sed 's/, /\n/g'| sed 's/^ *//; s/ *$//'| sort| uniq -c| sort -n| grep -v " 1 "
 
+# Normalize initials ("N. K." vs "N.K.") by dropping spaces after periods.
+reading_normalized=$(sed 's/\. /./g' 2026-reading.md)
 for author in author/*.md; do
   name=$(head -1 "${author}"| sed 's/# //')
-  count=$(grep -c "${name} |" 2026-reading.md)
+  count=$(grep -cF "$(sed 's/\. /./g' <<< "${name}") |" <<< "${reading_normalized}")
   echo "${name}: ${count}"
 done
+
+### Page counts by author (pages, then number of books; min = minimum books)
+
+# Initials are normalized ("N. K." vs "N.K.") so spellings are counted together.
+author_pages='
+  {
+    n = split($3, names, /, /)
+    for (i = 1; i <= n; i++) {
+      a = names[i]; gsub(/^ +| +$/, "", a)
+      key = a; gsub(/\. /, ".", key)
+      if (!(key in shown)) shown[key] = a
+      books[key]++; pages[key] += $8
+    }
+  }
+  END {
+    for (k in books)
+      if (books[k] >= min)
+        printf "%5d pages %2d books  %s\n", pages[k], books[k], shown[k]
+  }'
+
+# 2026-reading.md: all authors
+tail -n +8 2026-reading.md| awk -F\| -v min=1 "${author_pages}"| sort -n
+
+# 2026-reading.md: authors with 2+ books
+tail -n +8 2026-reading.md| awk -F\| -v min=2 "${author_pages}"| sort -n
+
+# Including graphic novels: all authors
+{ tail -n +8 2026-reading.md; tail -n +8 2026-graphic-novels.md; }|
+  awk -F\| -v min=1 "${author_pages}"| sort -n
+
+# Including graphic novels: authors with 2+ books
+{ tail -n +8 2026-reading.md; tail -n +8 2026-graphic-novels.md; }|
+  awk -F\| -v min=2 "${author_pages}"| sort -n
 
 ## Publication Year
 
