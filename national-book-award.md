@@ -10,9 +10,9 @@ I’m including the pre-1950 books only where I’ve read them.
 
 https://www.nationalbook.org/national-book-awards/
 
-Count: 23
+Count: 24
 
-## Fiction (10)
+## Fiction (11)
 
 - [x] 1938: Daphne Du Maurier _Rebecca_
 - [x] 1939: John Steinbeck _The Grapes of Wrath_
@@ -99,7 +99,7 @@ Count: 23
 - [ ] 2023: Justin Torres _Blackouts_
 - [x] 2024: Percival Everett _James_
 - [x] 2025: Rabih Alameddine _The True True Story of Raja the Gullible (and His Mother)_
-- [ ] 2026: Hannah Lillith Assadi _Paradiso 17_
+- [x] 2026: Hannah Lillith Assadi _Paradiso 17_
 <!-- Fiction -->
 
 ## Most Original Book (1)
