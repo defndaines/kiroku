@@ -5,6 +5,8 @@ on top.
 
 | Title | Author | Year | Country | Rating | Format | Pages | Tags |
 | --- | --- | :---: | --- | :---: | --- | ---: | --- |
+| A Mischief of Magpies #3 | Simon Spurrier | 2026 | U.K. | 4.5 | print | 48 | fantasy, coming of age |
+| A Mischief of Magpies #2 | Simon Spurrier | 2026 | U.K. | 4.0 | print | 48 | fantasy, coming of age |
 | The Savage Sword of Conan #17 | Christy Marx, Zach Davisson, Frank Tieri | 2026 | U.S. | 4.25 | print | 64 | fantasy, adventure, sword and sorcery |
 | The Savage Sword of Conan #16 | Jim Zub | 2026 | U.S. | 3.25 | print | 64 | fantasy, adventure, sword and sorcery |
 | Mary Shelley’s School for Monsters: The Killing Stone, Volume 2 | Jessica Maison | 2025 | U.S. | 4.25 | print | 152 | fantasy, horror, YA, Nebula Award |
