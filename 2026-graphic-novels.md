@@ -5,6 +5,7 @@ on top.
 
 | Title | Author | Year | Country | Rating | Format | Pages | Tags |
 | --- | --- | :---: | --- | :---: | --- | ---: | --- |
+| The Savage Sword of Conan #17 | Christy Marx, Zach Davisson, Frank Tieri | 2026 | U.S. | 4.25 | print | 64 | fantasy, adventure, sword and sorcery |
 | The Savage Sword of Conan #16 | Jim Zub | 2026 | U.S. | 3.25 | print | 64 | fantasy, adventure, sword and sorcery |
 | Mary Shelley’s School for Monsters: The Killing Stone, Volume 2 | Jessica Maison | 2025 | U.S. | 4.25 | print | 152 | fantasy, horror, YA, Nebula Award |
 | The Legend of Korra: Kya and the Secret of the Sand | Kiku Hughes | 2026 | U.S. | 4.25 | ebook | 76 | fantasy, YA |
