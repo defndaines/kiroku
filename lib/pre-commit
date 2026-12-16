@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # Validates staged files before allowing a commit. For each staged file
-# (git diff --cached --name-only --diff-filter=ACM), depending on which
+# (git diff --cached --name-only --diff-filter=ACMR), depending on which
 # category it falls into, checks:
 #
 # Award/prize tracker files (*award*.md, *medal*.md, *prize*.md,
@@ -13,9 +13,11 @@
 #   - Each "## Heading (N)" matches the number of "- [x] ..." entries in
 #     that heading’s section.
 #
-# Yearly reading log files (YYYY-*.md in the repo root):
-#   - Every pipe-table row has the same number of columns as the header,
-#     and no cell is empty.
+# Yearly reading log files (YYYY-reading.md and YYYY-graphic-novels.md
+# in the repo root):
+#   - Every table row has leading/trailing pipes and the same number of
+#     columns as the header, and no cell is empty.
+#   - After the header, only table rows and blank lines are allowed.
 #   - year: a 3-4 digit year, or "N BCE".
 #   - rating: #.# format, restricted to .0/.25/.5/.75, between 0.0 and 5.0.
 #   - pages: a positive integer.
@@ -90,7 +92,7 @@ validate_table_file() {
   local header_cols=()
   local cells=()
   local parts_arr=()
-  local j is_sep v ci col_name col_val col_lower
+  local line row j is_sep v ci col_name col_val col_lower
   local int_part decimal frac mins
   local title_idx=-1
   local author_idx=-1
@@ -102,18 +104,50 @@ validate_table_file() {
   local re_hours='^[0-9]{2}:[0-9]{2}$'
   local re_goodreads='^\[[0-9]+\]\(https://www\.goodreads\.com/book/show/.+\)$'
 
-  while IFS= read -r line; do
+  while IFS= read -r line || [[ -n "$line" ]]; do
     line_num=$((line_num + 1))
-    [[ "$line" != *"|"* ]] && continue
+    line="${line#"${line%%[![:space:]]*}"}"
+    line="${line%"${line##*[![:space:]]}"}"
+    [[ -z "$line" ]] && continue
 
+    if [[ "$line" != *"|"* ]]; then
+      if [[ $header_parsed -eq 1 ]]; then
+        echo "  Line $line_num: expected a pipe-table row"
+        has_errors=1
+      fi
+      continue
+    fi
+
+    if [[ "$line" != \|* || "$line" != *\| ]]; then
+      echo "  Line $line_num: table rows must start and end with '|'"
+      has_errors=1
+      continue
+    fi
+
+    row="${line#|}"
+    row="${row%|}"
     cells=()
-    IFS='|' read -ra parts_arr <<< "$line"
-    for ((j=1; j<${#parts_arr[@]}-1; j++)); do
+    # A sentinel preserves trailing empty cells, which Bash read otherwise drops.
+    IFS='|' read -ra parts_arr <<< "${row}|__END__"
+    for ((j=0; j<${#parts_arr[@]}-1; j++)); do
       v="${parts_arr[$j]}"
       v="${v#"${v%%[![:space:]]*}"}"
       v="${v%"${v##*[![:space:]]}"}"
       cells+=("$v")
     done
+
+    if [[ $header_parsed -eq 1 && ${#cells[@]} -ne $col_count ]]; then
+      echo "  Line $line_num: expected $col_count columns, got ${#cells[@]}"
+      has_errors=1
+      continue
+    fi
+
+    # An empty list of cells is never a separator row.
+    if [[ ${#cells[@]} -eq 0 ]]; then
+      echo "  Line $line_num: empty table row"
+      has_errors=1
+      continue
+    fi
 
     # Detect and skip separator rows (--- | :---: | etc.)
     is_sep=1
@@ -132,12 +166,10 @@ validate_table_file() {
         [[ "$col_lower" == "title" ]] && title_idx=$ci
         [[ "$col_lower" == "author" ]] && author_idx=$ci
       done
-      continue
-    fi
-
-    if [[ ${#cells[@]} -ne $col_count ]]; then
-      echo "  Line $line_num: expected $col_count columns, got ${#cells[@]}"
-      has_errors=1
+      if [[ $title_idx -lt 0 || $author_idx -lt 0 ]]; then
+        echo "  Line $line_num: header must include Title and Author"
+        return 1
+      fi
       continue
     fi
 
@@ -249,51 +281,62 @@ validate_table_file() {
     done
   done < "$file"
 
+  if [[ $header_parsed -eq 0 ]]; then
+    echo "  missing table header"
+    has_errors=1
+  fi
+
   return $has_errors
 }
 
-while IFS= read -r file; do
+staged_file=$(mktemp) || exit 1
+trap 'rm -f "$staged_file"' EXIT
+
+while IFS= read -r -d '' file; do
   basename="${file##*/}"
+  file_type=""
 
   if [[ "$basename" == *award*.md || "$basename" == *medal*.md || \
         "$basename" == *prize*.md || "$basename" == "great-american-novels.md" || \
         "$basename" == "nyt-100-best-21st-century.md" || \
         "$basename" == "guardian-100-best-novels-of-all-time.md" ]]; then
-    [[ -f "$file" ]] || continue
-    if output=$(check_file "$file" 2>&1); then
-      :
-    else
-      echo "FAIL: $file"
-      echo "$output"
-      errors=$((errors + 1))
-    fi
+    file_type="count"
   fi
 
-  if [[ "$file" != */* ]] && [[ "$file" =~ ^[0-9]{4}-.+\.md$ ]]; then
-    [[ -f "$file" ]] || continue
-    if output=$(validate_table_file "$file" "reading" 2>&1); then
-      :
-    else
-      echo "FAIL: $file"
-      echo "$output"
-      errors=$((errors + 1))
-    fi
+  if [[ "$file" =~ ^[0-9]{4}-(reading|graphic-novels)\.md$ ]]; then
+    file_type="reading"
   fi
 
   if [[ "$file" == "data/audiobooks.md" || "$file" == "data/eyebooks.md" ]]; then
-    [[ -f "$file" ]] || continue
-    if output=$(validate_table_file "$file" "data" 2>&1); then
-      :
-    else
-      echo "FAIL: $file"
-      echo "$output"
-      errors=$((errors + 1))
-    fi
+    file_type="data"
   fi
-done < <(git diff --cached --name-only --diff-filter=ACM)
+
+  [[ -n "$file_type" ]] || continue
+
+  # Validate exactly what will be committed, including partially staged files.
+  if ! git show ":$file" > "$staged_file"; then
+    echo "FAIL: $file: unable to read staged content"
+    errors=$((errors + 1))
+    continue
+  fi
+
+  if output=$(
+    if [[ "$file_type" == "count" ]]; then
+      check_file "$staged_file"
+    else
+      validate_table_file "$staged_file" "$file_type"
+    fi 2>&1
+  ); then
+    :
+  else
+    echo "FAIL: $file"
+    echo "$output"
+    errors=$((errors + 1))
+  fi
+done < <(git diff --cached --name-only -z --diff-filter=ACMR)
 
 if [[ $errors -gt 0 ]]; then
   echo ""
-  echo "Pre-commit hook: fix the count error(s) above before committing."
+  echo "Pre-commit hook: fix the validation error(s) above before committing."
   exit 1
 fi

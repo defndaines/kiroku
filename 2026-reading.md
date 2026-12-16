@@ -5,6 +5,7 @@ fiction otherwise). The most recently finished book is on top.
 
 | Title | Author | Year | Country | Rating | Format | Pages | Tags |
 | --- | --- | :---: | --- | :---: | --- | ---: | --- |
+| Our Cut of Salt | Deena Helm | 2026 | U.S., Palestine | 5.0 | audio | 288 | horror, thriller, historical, mystery, gothic |
 | The Emperor of Gladness | Ocean Vuong | 2025 | Viet Nam | 4.25 | audio | 402 | poetry, literary, contemporary, LGBT, queer, mental health |
 | Paradiso 17 | Hannah Lillith Assadi | 2026 | U.S., Palestine, Syria, Kuwait, Italy | 3.75 | audio | 320 | literary, historical, contemporary, National Book Award |
 | The End of Everything | M. John Harrison | 2026 | U.K. | 4.0 | audio | 208 | literary, sci-fi, dystopian, speculative, post-apocalyptic, Booker Prize |

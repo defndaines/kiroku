@@ -118,8 +118,13 @@ of [countries](film/countries-watched.md) I’ve seen movies from.
 ## Maintenance
 
 The [lib](lib) directory contains scripts, including a git hook for ensuring
-that files are properly formed before pushing.
+that staged files are properly formed before committing.
 ```shell
 root=$(pwd)
 ln -sf ${root}/lib/pre-commit ${root}/.git/hooks
 ```
+
+The hook validates award counts, root-level `YYYY-reading.md` and
+`YYYY-graphic-novels.md` logs, and the two TBR tables under `data/`. In log
+and TBR tables, rows must have leading and trailing pipes. After the header,
+only table rows and blank lines are allowed.
