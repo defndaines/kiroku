@@ -232,7 +232,7 @@
 | The River in the Belly | Fiston Mwanza Mujila, J. Bret Maney (translator) | 2013 | Democratic Republic of the Congo | 152 | poetry | 3.62 | 43 | [56080430](https://www.goodreads.com/book/show/56080430-the-river-in-the-belly) |
 | Your Republic Is Calling You | Young-ha Kim | 2006 | South Korea | 326 | thriller, mystery, espionage, ebook | 3.61 | 1979 | [8131789](https://www.goodreads.com/book/show/8131789-your-republic-is-calling-you) |
 | Waiting for the Dark, Waiting for the Light | Ivan Klíma | 1993 | Czech Republic | 234 | literary | 3.61 | 604 | [466351](https://www.goodreads.com/book/show/466351.Waiting_for_the_Dark_Waiting_for_the_Light) |
-| Cosmonaut Keep | Ken MacLeod | 2000 | Scotland | 352 | sci-fi, fantasy, space opera, hard sci-fi, pro-labor, engines-of-light-1 | 3.61 | 3443 | [185824](https://www.goodreads.com/book/show/185824.Cosmonaut_Keep) |
+| Cosmonaut Keep | Ken MacLeod | 2000 | Scotland | 352 | sci-fi, first contact, fantasy, space opera, hard sci-fi, pro-labor, engines-of-light-1 | 3.61 | 3443 | [185824](https://www.goodreads.com/book/show/185824.Cosmonaut_Keep) |
 | Stone Dreams: A Novel-Requiem | Akram Aylisli | 2012 | Azerbaijan | 141 | literary, historical, ebook, unread country | 3.60 | 495 | [61550284](https://www.goodreads.com/book/show/61550284-stone-dreams) |
 | Fifteen Seconds without Sorrow | Shim Bo-Seon | 2016 | South Korea | 84 | poetry | 3.60 | 10 | [31153679](https://www.goodreads.com/book/show/31153679-fifteen-seconds-without-sorrow) |
 | To Catch a Thief | Matt Forbeck | 2018 | U.S. | 122 | fantasy, YA, choose your own adventure, dungeons-&-dragons-endless-quest, no-audio, [own] | 3.59 | 204 | [38398948](https://www.goodreads.com/book/show/38398948-to-catch-a-thief) |
